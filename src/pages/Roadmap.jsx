@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import LevelTabs from "../components/LevelTabs";
 import ProgressCard from "../components/ProgressCard";
 import TopicCard from "../components/TopicCard";
-import { levels, lessons, topics } from "../data";
+import { levels, lessons, sourceGuides, topics } from "../data";
 import { useLearningState } from "../hooks/useLearningState";
 import {
   getCompletedLessonCountForTopic,
@@ -57,6 +57,27 @@ export default function Roadmap() {
       <LevelTabs activeLevel={activeLevel} onChange={setActiveLevel} />
 
       <section className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="text-xl font-bold text-slate-950 dark:text-white">Nguồn tham khảo nội dung</h2>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+          Khung bài học dùng các nguồn mở/đáng tin cậy để định hướng cấp độ, kỹ năng và chủ đề; nội dung MVP được biên soạn lại để tránh sao chép tài liệu có bản quyền.
+        </p>
+        <div className="mt-4 grid gap-3 md:grid-cols-2">
+          {sourceGuides.map((source) => (
+            <a
+              key={source.id}
+              href={source.url}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md border border-slate-200 p-4 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            >
+              <p className="font-bold text-slate-950 dark:text-white">{source.name}</p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{source.useFor}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-2xl font-bold text-slate-950 dark:text-white">
@@ -72,15 +93,20 @@ export default function Roadmap() {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {visibleTopics.map((topic) => {
+          const actualLessonCount = lessons.filter((lesson) => lesson.topicId === topic.id).length;
+          const topicWithCount = {
+            ...topic,
+            lessonCount: actualLessonCount || topic.lessonCount
+          };
           const completed = getCompletedLessonCountForTopic(topic.id, state.completedLessons);
-          const locked = isTopicLocked(topic, visibleTopics, state.completedLessons);
+          const locked = isTopicLocked(topicWithCount, visibleTopics, state.completedLessons);
           return (
             <TopicCard
               key={topic.id}
-              topic={topic}
+              topic={topicWithCount}
               completed={completed}
               locked={locked}
-              status={getTopicStatus(topic, state.completedLessons)}
+              status={getTopicStatus(topicWithCount, state.completedLessons)}
               onOpen={() => navigate(topic.placeholder ? `/roadmap` : `/topics/${topic.id}`)}
             />
           );

@@ -1,4 +1,14 @@
-import { CheckCircle2, GraduationCap, Layers, ListChecks, PlayCircle } from "lucide-react";
+import {
+  BookOpenText,
+  CheckCircle2,
+  ExternalLink,
+  GraduationCap,
+  Headphones,
+  Layers,
+  ListChecks,
+  PlayCircle,
+  Volume2
+} from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import DialogueBox from "../components/DialogueBox";
 import GrammarBlock from "../components/GrammarBlock";
@@ -7,6 +17,7 @@ import VocabularyCard from "../components/VocabularyCard";
 import { lessons, topics } from "../data";
 import { useLearningState } from "../hooks/useLearningState";
 import { markLessonComplete } from "../utils/storage";
+import { speak } from "../utils/speech";
 
 export default function LessonDetail() {
   const { lessonId } = useParams();
@@ -39,6 +50,22 @@ export default function LessonDetail() {
           <Metric icon={ListChecks} label="Ngữ pháp" value={lesson.grammarPoints.length} />
           <Metric icon={PlayCircle} label="Hội thoại" value={lesson.dialogue.length} />
         </div>
+        {lesson.source ? (
+          <a
+            href={lesson.source.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-md bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          >
+            <ExternalLink size={16} />
+            Nguồn định hướng: {lesson.source.name}
+          </a>
+        ) : null}
+        {lesson.source?.note ? (
+          <p className="mt-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+            {lesson.source.note}
+          </p>
+        ) : null}
         <div className="mt-6 flex flex-wrap gap-2">
           <a href="#vocabulary" className="rounded-md bg-ocean px-4 py-2 text-sm font-semibold text-white">
             Bắt đầu học
@@ -91,7 +118,39 @@ export default function LessonDetail() {
         {lesson.dialogue.length ? <DialogueBox lines={lesson.dialogue} /> : <Empty text="Hội thoại đang được bổ sung." />}
       </Section>
 
-      <Section title="D. Bài luyện tập">
+      <Section title="D. Nghe transcript">
+        {lesson.listening ? (
+          <SkillTextBlock
+            icon={Headphones}
+            title={lesson.listening.title}
+            sourceName={lesson.listening.sourceName}
+            sourceUrl={lesson.listening.sourceUrl}
+            text={lesson.listening.transcript}
+            tasks={lesson.listening.tasks}
+            actionLabel="Nghe transcript"
+          />
+        ) : (
+          <Empty text="Bài nghe đang được bổ sung." />
+        )}
+      </Section>
+
+      <Section title="E. Đọc hiểu">
+        {lesson.reading ? (
+          <SkillTextBlock
+            icon={BookOpenText}
+            title={lesson.reading.title}
+            sourceName={lesson.reading.sourceName}
+            sourceUrl={lesson.reading.sourceUrl}
+            text={lesson.reading.text}
+            tasks={lesson.reading.tasks}
+            actionLabel="Nghe đoạn đọc"
+          />
+        ) : (
+          <Empty text="Bài đọc đang được bổ sung." />
+        )}
+      </Section>
+
+      <Section title="F. Bài luyện tập">
         <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <p className="text-slate-600 dark:text-slate-300">
             Bài này có {lesson.exercises.length} câu luyện tập gồm trắc nghiệm, điền từ, nghe và dịch.
@@ -132,5 +191,45 @@ function Empty({ text }) {
     <div className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-slate-500 dark:border-slate-700">
       {text}
     </div>
+  );
+}
+
+function SkillTextBlock({ icon: Icon, title, sourceName, sourceUrl, text, tasks, actionLabel }) {
+  return (
+    <article className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <Icon className="text-ocean" size={20} />
+            <h3 className="text-lg font-bold text-slate-950 dark:text-white">{title}</h3>
+          </div>
+          {sourceName ? (
+            <a
+              href={sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ocean hover:underline"
+            >
+              {sourceName} <ExternalLink size={14} />
+            </a>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          onClick={() => speak(text)}
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-ocean px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+        >
+          <Volume2 size={16} /> {actionLabel}
+        </button>
+      </div>
+      <p className="mt-4 leading-7 text-slate-700 dark:text-slate-200">{text}</p>
+      <div className="mt-4 grid gap-2 sm:grid-cols-3">
+        {tasks.map((task) => (
+          <div key={task} className="rounded-md bg-slate-50 p-3 text-sm text-slate-700 dark:bg-slate-950 dark:text-slate-200">
+            {task}
+          </div>
+        ))}
+      </div>
+    </article>
   );
 }

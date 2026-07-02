@@ -3,5 +3,7 @@ export { grammar } from "./grammar";
 export { lessons } from "./lessons";
 export { levels } from "./levels";
 export { practiceQuestions } from "./practiceQuestions";
+export { sourceGuides } from "./sourceGuides";
+export { shadowingLessons } from "./shadowingLessons";
 export { topics } from "./topics";
 export { vocabulary } from "./vocabulary";

@@ -1,145 +1,76 @@
+const cefrTopics = {
+  a1: [
+    ["a1-greetings", "Greetings & Introductions", "Chào hỏi và giới thiệu", "speaking"],
+    ["a1-family", "Family & Friends", "Gia đình và bạn bè", "speaking"],
+    ["a1-numbers", "Numbers, Time & Dates", "Số đếm, thời gian và ngày tháng", "vocabulary"],
+    ["a1-daily", "Daily Activities", "Hoạt động hằng ngày", "listening"],
+    ["a1-food", "Food & Drinks", "Ăn uống", "speaking"],
+    ["a1-shopping", "Shopping & Prices", "Mua sắm và giá cả", "dialogue"],
+    ["a1-school", "School & Classroom", "Trường lớp", "vocabulary"],
+    ["a1-travel", "Travel & Directions", "Du lịch và hỏi đường", "dialogue"]
+  ],
+  a2: [
+    ["a2-routines", "Routines & Habits", "Thói quen và nếp sinh hoạt", "listening"],
+    ["a2-city", "City Life", "Đời sống thành phố", "reading"],
+    ["a2-health", "Health Appointments", "Khám bệnh và sức khỏe", "dialogue"],
+    ["a2-work", "Work & Study Plans", "Kế hoạch học tập và công việc", "writing"],
+    ["a2-travel", "Travel Problems", "Tình huống khi đi du lịch", "listening"],
+    ["a2-stories", "Short Personal Stories", "Kể chuyện cá nhân ngắn", "speaking"],
+    ["a2-technology", "Everyday Technology", "Công nghệ hằng ngày", "vocabulary"],
+    ["a2-review", "A2 Review", "Ôn tập A2", "practice"]
+  ],
+  b1: [
+    ["b1-news", "Slow News & Current Events", "Tin tức chậm và sự kiện thực tế", "listening"],
+    ["b1-opinions", "Giving Opinions", "Nêu ý kiến và lý do", "speaking"],
+    ["b1-workplace", "Workplace Communication", "Giao tiếp nơi làm việc", "dialogue"],
+    ["b1-reading", "Adapted Stories", "Đọc truyện rút gọn", "reading"],
+    ["b1-culture", "Culture & Customs", "Văn hóa và phong tục", "listening"],
+    ["b1-environment", "Environment & Nature", "Môi trường và thiên nhiên", "reading"],
+    ["b1-email", "Emails & Messages", "Email và tin nhắn", "writing"],
+    ["b1-review", "B1 Review", "Ôn tập B1", "practice"]
+  ],
+  b2: [
+    ["b2-analysis", "News Analysis", "Phân tích tin tức", "listening"],
+    ["b2-arguments", "Arguments & Debate", "Lập luận và tranh luận", "speaking"],
+    ["b2-academic", "Academic Reading", "Đọc học thuật cơ bản", "reading"],
+    ["b2-professional", "Professional English", "Tiếng Anh nghề nghiệp", "writing"],
+    ["b2-literature", "Classic Literature Extracts", "Trích đoạn văn học kinh điển", "reading"],
+    ["b2-science", "Science & Technology", "Khoa học và công nghệ", "listening"],
+    ["b2-social", "Social Issues", "Vấn đề xã hội", "discussion"],
+    ["b2-review", "B2 Review", "Ôn tập B2", "practice"]
+  ],
+  c1: [
+    ["c1-advanced-discourse", "Advanced Discourse", "Diễn ngôn nâng cao", "placeholder"],
+    ["c1-research-writing", "Research & Formal Writing", "Viết học thuật và nghiên cứu", "placeholder"],
+    ["c1-literature", "Literature & Style", "Văn học và văn phong", "placeholder"]
+  ],
+  c2: [
+    ["c2-nuance", "Nuance & Precision", "Sắc thái và độ chính xác", "placeholder"],
+    ["c2-synthesis", "Synthesis & Critique", "Tổng hợp và phản biện", "placeholder"],
+    ["c2-public-speaking", "Public Speaking Mastery", "Thuyết trình thành thạo", "placeholder"]
+  ]
+};
+
 export const topics = [
-  {
-    id: "a1-greetings",
-    level: "a1",
-    title: "Greetings & Introductions",
-    viTitle: "Chào hỏi và giới thiệu",
-    lessonCount: 3,
-    order: 1,
-    lockedUntilPreviousComplete: false
-  },
-  {
-    id: "a1-family",
-    level: "a1",
-    title: "Family & Friends",
-    viTitle: "Gia đình và bạn bè",
-    lessonCount: 3,
-    order: 2,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-numbers",
-    level: "a1",
-    title: "Numbers, Time & Dates",
-    viTitle: "Số đếm, thời gian và ngày tháng",
-    lessonCount: 3,
-    order: 3,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-daily",
-    level: "a1",
-    title: "Daily Activities",
-    viTitle: "Hoạt động hằng ngày",
-    lessonCount: 4,
-    order: 4,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-food",
-    level: "a1",
-    title: "Food & Drinks",
-    viTitle: "Ăn uống",
-    lessonCount: 3,
-    order: 5,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-shopping",
-    level: "a1",
-    title: "Shopping & Prices",
-    viTitle: "Mua sắm và giá cả",
-    lessonCount: 3,
-    order: 6,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-school",
-    level: "a1",
-    title: "School & Classroom",
-    viTitle: "Trường lớp",
-    lessonCount: 3,
-    order: 7,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-jobs",
-    level: "a1",
-    title: "Jobs & Workplace",
-    viTitle: "Công việc",
-    lessonCount: 3,
-    order: 8,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-hobbies",
-    level: "a1",
-    title: "Hobbies & Free Time",
-    viTitle: "Sở thích và thời gian rảnh",
-    lessonCount: 3,
-    order: 9,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-travel",
-    level: "a1",
-    title: "Travel & Directions",
-    viTitle: "Du lịch và hỏi đường",
-    lessonCount: 4,
-    order: 10,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-health",
-    level: "a1",
-    title: "Health & Body",
-    viTitle: "Sức khỏe và cơ thể",
-    lessonCount: 3,
-    order: 11,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-weather",
-    level: "a1",
-    title: "Weather & Nature",
-    viTitle: "Thời tiết và thiên nhiên",
-    lessonCount: 3,
-    order: 12,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-technology",
-    level: "a1",
-    title: "Technology & Communication",
-    viTitle: "Công nghệ và giao tiếp",
-    lessonCount: 3,
-    order: 13,
-    lockedUntilPreviousComplete: true
-  },
-  {
-    id: "a1-review",
-    level: "a1",
-    title: "Review",
-    viTitle: "Ôn tập",
-    lessonCount: 2,
-    order: 14,
-    lockedUntilPreviousComplete: true
-  },
-  ...["a2", "b1", "b2", "c1", "c2"].map((level, index) => ({
-    id: `${level}-starter`,
-    level,
-    title: `${level.toUpperCase()} Core Path`,
-    viTitle: `Lộ trình nền tảng ${level.toUpperCase()}`,
-    lessonCount: 8 + index * 2,
-    order: 1,
-    lockedUntilPreviousComplete: false,
-    placeholder: true
-  })),
+  ...Object.entries(cefrTopics).flatMap(([level, items]) =>
+    items.map(([id, title, viTitle, skillFocus], index) => ({
+      id,
+      level,
+      title,
+      viTitle,
+      skillFocus,
+      lessonCount: level === "c1" || level === "c2" ? 4 : 1,
+      order: index + 1,
+      lockedUntilPreviousComplete: index > 0 && level !== "c1" && level !== "c2",
+      placeholder: level === "c1" || level === "c2"
+    }))
+  ),
   {
     id: "toeic-foundation",
     level: "toeic",
     title: "TOEIC Foundation",
     viTitle: "Nền tảng TOEIC",
+    skillFocus: "exam",
     lessonCount: 12,
     order: 1,
     lockedUntilPreviousComplete: false,
@@ -150,6 +81,7 @@ export const topics = [
     level: "ielts",
     title: "IELTS Foundation",
     viTitle: "Nền tảng IELTS",
+    skillFocus: "exam",
     lessonCount: 12,
     order: 1,
     lockedUntilPreviousComplete: false,

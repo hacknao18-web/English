@@ -7,7 +7,7 @@ export function getCompletedLessonCountForTopic(topicId, completedLessons) {
 }
 
 export function getOverallProgress(completedLessons) {
-  const totalLessons = topics.reduce((sum, topic) => sum + topic.lessonCount, 0);
+  const totalLessons = lessons.length;
   const completedCount = completedLessons.length;
   const completedTopics = topics.filter((topic) => {
     const realLessons = lessons.filter((lesson) => lesson.topicId === topic.id);
@@ -38,7 +38,9 @@ export function isTopicLocked(topic, allTopics, completedLessons) {
 
 export function getTopicStatus(topic, completedLessons) {
   const completed = getCompletedLessonCountForTopic(topic.id, completedLessons);
-  if (completed >= topic.lessonCount) return "completed";
+  const realLessonCount = lessons.filter((lesson) => lesson.topicId === topic.id).length;
+  const lessonCount = realLessonCount || topic.lessonCount;
+  if (completed >= lessonCount) return "completed";
   if (completed > 0) return "in-progress";
   return "not-started";
 }

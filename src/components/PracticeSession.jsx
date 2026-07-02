@@ -1,23 +1,32 @@
 import { CheckCircle2, RotateCcw, Volume2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { practiceQuestions } from "../data";
+import { lessons } from "../data";
 import { addPracticeResult } from "../utils/storage";
 import { gradeQuestion, makeTenQuestionSet, summarizeWeakSkills } from "../utils/quiz";
 import { speak } from "../utils/speech";
 
-const levelQuestionMap = {
-  a1: [...practiceQuestions["a1-greetings-1"], ...practiceQuestions.mixedA1],
-  a2: practiceQuestions.mixedA1,
-  b1: practiceQuestions.mixedA1,
-  b2: practiceQuestions.mixedA1,
-  c1: practiceQuestions.mixedA1,
-  c2: practiceQuestions.mixedA1
-};
+const levelQuestionMap = ["a1", "a2", "b1", "b2", "c1", "c2"].reduce((acc, level) => {
+  acc[level] = lessons
+    .filter((lesson) => lesson.level === level)
+    .flatMap((lesson) =>
+      lesson.exercises.map((question) => ({
+        ...question,
+        id: `${lesson.id}-${question.id}`,
+        prompt: `[${lesson.level.toUpperCase()}] ${question.prompt}`
+      }))
+    );
+  return acc;
+}, {});
 
 export default function PracticeSession() {
   const [level, setLevel] = useState("a1");
   const [seed, setSeed] = useState(1);
-  const questions = useMemo(() => makeTenQuestionSet(levelQuestionMap[level] ?? []), [level, seed]);
+  const questions = useMemo(() => {
+    const availableQuestions = levelQuestionMap[level]?.length
+      ? levelQuestionMap[level]
+      : levelQuestionMap.b2;
+    return makeTenQuestionSet(availableQuestions ?? []);
+  }, [level, seed]);
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const results = questions.map((question) => ({

@@ -10,6 +10,8 @@ const defaultState = {
   flashcardStatus: {},
   quizHistory: [],
   practiceHistory: [],
+  shadowingProgress: {},
+  shadowingHistory: [],
   recentLessons: []
 };
 
@@ -102,6 +104,61 @@ export function saveFlashcardStatus(cardId, status) {
       xp: state.xp + (status === "known" ? 2 : 1)
     })
   );
+}
+
+export function saveShadowingAttempt({ lessonId, sentenceId, score, transcript, sentenceCount }) {
+  return updateState((state) => {
+    const currentLesson = state.shadowingProgress[lessonId] ?? {
+      completedSentenceIds: [],
+      sentenceScores: {},
+      averageScore: 0,
+      xpEarned: 0,
+      updatedAt: null
+    };
+    const previousBest = currentLesson.sentenceScores[sentenceId] ?? 0;
+    const nextBest = Math.max(previousBest, score);
+    const completedSentenceIds =
+      nextBest >= 70 && !currentLesson.completedSentenceIds.includes(sentenceId)
+        ? [...currentLesson.completedSentenceIds, sentenceId]
+        : currentLesson.completedSentenceIds;
+    const sentenceScores = {
+      ...currentLesson.sentenceScores,
+      [sentenceId]: nextBest
+    };
+    const scores = Object.values(sentenceScores);
+    const averageScore = scores.length
+      ? Math.round(scores.reduce((sum, item) => sum + item, 0) / scores.length)
+      : 0;
+    const completed = completedSentenceIds.length >= sentenceCount;
+    const xpBonus = score >= 70 && previousBest < 70 ? 5 : 1;
+
+    return touchStudyDay({
+      ...state,
+      xp: state.xp + xpBonus,
+      shadowingProgress: {
+        ...state.shadowingProgress,
+        [lessonId]: {
+          ...currentLesson,
+          completedSentenceIds,
+          sentenceScores,
+          averageScore,
+          xpEarned: currentLesson.xpEarned + xpBonus,
+          completed,
+          updatedAt: new Date().toISOString()
+        }
+      },
+      shadowingHistory: [
+        {
+          lessonId,
+          sentenceId,
+          score,
+          transcript,
+          date: new Date().toISOString()
+        },
+        ...state.shadowingHistory
+      ].slice(0, 30)
+    });
+  });
 }
 
 function touchStudyDay(state) {
