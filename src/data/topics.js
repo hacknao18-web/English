@@ -5,8 +5,10 @@ const cefrTopics = {
     ["a1-numbers", "Numbers, Time & Dates", "Số đếm, thời gian và ngày tháng", "vocabulary"],
     ["a1-daily", "Daily Activities", "Hoạt động hằng ngày", "listening"],
     ["a1-food", "Food & Drinks", "Ăn uống", "speaking"],
+    ["a1-restaurant", "Ordering Food", "Gọi món ở nhà hàng", "dialogue"],
     ["a1-shopping", "Shopping & Prices", "Mua sắm và giá cả", "dialogue"],
     ["a1-school", "School & Classroom", "Trường lớp", "vocabulary"],
+    ["a1-daily-conversation", "Daily Conversation", "Hội thoại hằng ngày", "speaking"],
     ["a1-travel", "Travel & Directions", "Du lịch và hỏi đường", "dialogue"]
   ],
   a2: [
@@ -14,6 +16,8 @@ const cefrTopics = {
     ["a2-city", "City Life", "Đời sống thành phố", "reading"],
     ["a2-health", "Health Appointments", "Khám bệnh và sức khỏe", "dialogue"],
     ["a2-work", "Work & Study Plans", "Kế hoạch học tập và công việc", "writing"],
+    ["a2-airport", "Airport English", "Tiếng Anh sân bay", "dialogue"],
+    ["a2-hotel", "Hotel Check-in", "Nhận phòng khách sạn", "dialogue"],
     ["a2-travel", "Travel Problems", "Tình huống khi đi du lịch", "listening"],
     ["a2-stories", "Short Personal Stories", "Kể chuyện cá nhân ngắn", "speaking"],
     ["a2-technology", "Everyday Technology", "Công nghệ hằng ngày", "vocabulary"],
@@ -23,6 +27,7 @@ const cefrTopics = {
     ["b1-news", "Slow News & Current Events", "Tin tức chậm và sự kiện thực tế", "listening"],
     ["b1-opinions", "Giving Opinions", "Nêu ý kiến và lý do", "speaking"],
     ["b1-workplace", "Workplace Communication", "Giao tiếp nơi làm việc", "dialogue"],
+    ["b1-job-interview", "Job Interview", "Phỏng vấn xin việc", "speaking"],
     ["b1-reading", "Adapted Stories", "Đọc truyện rút gọn", "reading"],
     ["b1-culture", "Culture & Customs", "Văn hóa và phong tục", "listening"],
     ["b1-environment", "Environment & Nature", "Môi trường và thiên nhiên", "reading"],

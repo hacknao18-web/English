@@ -160,6 +160,18 @@ const topicSeeds = {
     situation: "ordering a simple lunch",
     viSituation: "gọi bữa trưa đơn giản"
   },
+  "a1-restaurant": {
+    words: [
+      ["table", "/ˈteɪbl/", "noun", "bàn"],
+      ["menu", "/ˈmenjuː/", "noun", "thực đơn"],
+      ["soup", "/suːp/", "noun", "súp"],
+      ["bill", "/bɪl/", "noun", "hóa đơn"],
+      ["please", "/pliːz/", "adverb", "làm ơn"],
+      ["delicious", "/dɪˈlɪʃəs/", "adjective", "ngon"]
+    ],
+    situation: "ordering food in a small restaurant",
+    viSituation: "gọi món ở một nhà hàng nhỏ"
+  },
   "a1-shopping": {
     words: [
       ["price", "/praɪs/", "noun", "giá"],
@@ -183,6 +195,18 @@ const topicSeeds = {
     ],
     situation: "asking a question in class",
     viSituation: "đặt câu hỏi trong lớp"
+  },
+  "a1-daily-conversation": {
+    words: [
+      ["today", "/təˈdeɪ/", "adverb", "hôm nay"],
+      ["fine", "/faɪn/", "adjective", "ổn, khỏe"],
+      ["busy", "/ˈbɪzi/", "adjective", "bận"],
+      ["home", "/hoʊm/", "noun", "nhà"],
+      ["later", "/ˈleɪtər/", "adverb", "sau đó"],
+      ["thanks", "/θæŋks/", "interjection", "cảm ơn"]
+    ],
+    situation: "having a short everyday conversation",
+    viSituation: "có một cuộc hội thoại hằng ngày ngắn"
   },
   "a1-travel": {
     words: [
@@ -243,6 +267,30 @@ const topicSeeds = {
     ],
     situation: "talking about study and work plans",
     viSituation: "nói về kế hoạch học tập và công việc"
+  },
+  "a2-airport": {
+    words: [
+      ["passport", "/ˈpæspɔːrt/", "noun", "hộ chiếu"],
+      ["boarding pass", "/ˈbɔːrdɪŋ pæs/", "noun", "thẻ lên máy bay"],
+      ["gate", "/ɡeɪt/", "noun", "cổng"],
+      ["flight", "/flaɪt/", "noun", "chuyến bay"],
+      ["security", "/sɪˈkjʊrəti/", "noun", "khu kiểm tra an ninh"],
+      ["departure", "/dɪˈpɑːrtʃər/", "noun", "sự khởi hành"]
+    ],
+    situation: "checking in and finding the gate at an airport",
+    viSituation: "làm thủ tục và tìm cổng ở sân bay"
+  },
+  "a2-hotel": {
+    words: [
+      ["reservation", "/ˌrezərˈveɪʃn/", "noun", "đặt phòng"],
+      ["reception", "/rɪˈsepʃn/", "noun", "quầy lễ tân"],
+      ["key card", "/kiː kɑːrd/", "noun", "thẻ phòng"],
+      ["room", "/ruːm/", "noun", "phòng"],
+      ["breakfast", "/ˈbrekfəst/", "noun", "bữa sáng"],
+      ["checkout", "/ˈtʃekaʊt/", "noun", "trả phòng"]
+    ],
+    situation: "checking in at a hotel reception",
+    viSituation: "nhận phòng tại quầy lễ tân khách sạn"
   },
   "a2-travel": {
     words: [
@@ -327,6 +375,18 @@ const topicSeeds = {
     ],
     situation: "asking a colleague for an update",
     viSituation: "hỏi đồng nghiệp về tiến độ"
+  },
+  "b1-job-interview": {
+    words: [
+      ["experience", "/ɪkˈspɪriəns/", "noun", "kinh nghiệm"],
+      ["strength", "/streŋθ/", "noun", "điểm mạnh"],
+      ["position", "/pəˈzɪʃn/", "noun", "vị trí công việc"],
+      ["responsibility", "/rɪˌspɑːnsəˈbɪləti/", "noun", "trách nhiệm"],
+      ["teamwork", "/ˈtiːmwɜːrk/", "noun", "làm việc nhóm"],
+      ["challenge", "/ˈtʃælɪndʒ/", "noun", "thử thách"]
+    ],
+    situation: "answering common questions in a job interview",
+    viSituation: "trả lời câu hỏi thường gặp trong phỏng vấn xin việc"
   },
   "b1-reading": {
     words: [

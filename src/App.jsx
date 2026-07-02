@@ -45,6 +45,7 @@ export default function App() {
         <Route path="shadowing/:lessonId" element={<ShadowingLessonPage />} />
         <Route path="ai-tutor" element={<AiTutor />} />
         <Route path="leaderboard" element={<Leaderboard />} />
+        <Route path="flashcards" element={<FlashcardsPage />} />
         <Route path="vocabulary" element={<VocabularyPage />} />
         <Route path="auth" element={<AuthPage />} />
         {placeholders.map(([path, title, description]) => (
